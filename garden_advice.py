@@ -1,31 +1,52 @@
-# Hardcoded values for the season and plant type
-season = "summer"  # TODO: Replace with input() to allow user interaction.
-plant_type = "flower"  # TODO: Replace with input() to allow user interaction.
+# Gardening Advice Program
+# This script gives gardening advice based on the season and plant type.
+# Improvements implemented:
+# - User input instead of hardcoded values
+# - Refactored into functions for readability
+# - Added explanatory comments
+# - Advice stored in a dictionary for easy expansion
 
-# Variable to hold gardening advice
-advice = ""
+# Dictionary storing advice for different seasons and plant types
+advice_dict = {
+    "summer": {
+        "general": "Water your plants regularly and provide some shade.\n",
+        "flower": "Use fertiliser to encourage blooms.",
+        "vegetable": "Keep an eye out for pests!"
+    },
+    "winter": {
+        "general": "Protect your plants from frost with covers.\n",
+        "flower": "Mulch around flowers to protect roots.",
+        "vegetable": "Consider using a greenhouse for vegetables."
+    }
+}
 
-# Determine advice based on the season
-if season == "summer":
-    advice += "Water your plants regularly and provide some shade.\n"
-elif season == "winter":
-    advice += "Protect your plants from frost with covers.\n"
-else:
-    advice += "No advice for this season.\n"
+def get_season_advice(season):
+    """Return general advice based on the season."""
+    if season in advice_dict:
+        return advice_dict[season]["general"]
+    else:
+        return "No advice for this season.\n"
 
-# Determine advice based on the plant type
-if plant_type == "flower":
-    advice += "Use fertiliser to encourage blooms."
-elif plant_type == "vegetable":
-    advice += "Keep an eye out for pests!"
-else:
-    advice += "No advice for this type of plant."
+def get_plant_advice(season, plant_type):
+    """Return plant-specific advice based on season and plant type."""
+    if season in advice_dict and plant_type in advice_dict[season]:
+        return advice_dict[season][plant_type]
+    else:
+        return "No advice for this type of plant."
 
-# Print the generated advice
-print(advice)
+def main():
+    """Main program to interact with the user and display advice."""
+    # Ask the user for input
+    season = input("Enter the season (summer/winter): ").lower()
+    plant_type = input("Enter the plant type (flower/vegetable): ").lower()
 
-# TODO: Examples of possible features to add:
-# - Add detailed comments explaining each block of code.
-# - Refactor the code into functions for better readability and modularity.
-# - Store advice in a dictionary for multiple plants and seasons.
-# - Recommend plants based on the entered season.
+    # Generate advice
+    advice = get_season_advice(season) + get_plant_advice(season, plant_type)
+
+    # Print the generated advice
+    print("\nGardening Advice:")
+    print(advice)
+
+# Run the program
+if __name__ == "__main__":
+    main()
