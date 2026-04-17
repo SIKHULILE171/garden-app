@@ -6,7 +6,6 @@
 # - Added explanatory comments
 # - Advice stored in a dictionary for easy expansion
 
-# Dictionary storing advice for different seasons and plant types
 advice_dict = {
     "summer": {
         "general": "Water your plants regularly and provide some shade.\n",
@@ -36,17 +35,21 @@ def get_plant_advice(season: str, plant_type: str) -> str:
 
 def main():
     """Main program to interact with the user and display advice."""
-    # Ask the user for input
-    season = input("Enter the season (summer/winter): ").lower()
-    plant_type = input("Enter the plant type (flower/vegetable): ").lower()
+    season = ""
+    while season not in ["summer", "winter"]:
+        season = input("Enter the season (summer/winter): ").lower().strip()
+        if season not in ["summer", "winter"]:
+            print("Please enter 'summer' or 'winter'.")
 
-    # Generate advice
+    plant_type = ""
+    while plant_type not in ["flower", "vegetable"]:
+        plant_type = input("Enter the plant type (flower/vegetable): ").lower().strip()
+        if plant_type not in ["flower", "vegetable"]:
+            print("Please enter 'flower' or 'vegetable'.")
+
     advice = get_season_advice(season) + get_plant_advice(season, plant_type)
-
-    # Print the generated advice
     print("\nGardening Advice:")
     print(advice)
 
-# Run the program
 if __name__ == "__main__":
     main()
