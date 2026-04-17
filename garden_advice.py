@@ -20,14 +20,14 @@ advice_dict = {
     }
 }
 
-def get_season_advice(season):
+def get_season_advice(season: str) -> str:
     """Return general advice based on the season."""
     if season in advice_dict:
         return advice_dict[season]["general"]
     else:
         return "No advice for this season.\n"
 
-def get_plant_advice(season, plant_type):
+def get_plant_advice(season: str, plant_type: str) -> str:
     """Return plant-specific advice based on season and plant type."""
     if season in advice_dict and plant_type in advice_dict[season]:
         return advice_dict[season][plant_type]
